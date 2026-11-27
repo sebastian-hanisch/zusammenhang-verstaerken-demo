@@ -293,7 +293,7 @@ def solve_cover(n, edges, costs, fixed=(), integer=False, max_rounds=400):
             A = np.array(rows, dtype=float)
             b = np.array(rhs, dtype=float)
             if integer:
-                res = milp(cost, constraints=LinearConstraint(A, lb=b, ub=np.inf), integrality=np.ones(len(free)), bounds=Bounds(0, 1))
+                res = milp(cost, constraints=LinearConstraint(A, lb=b, ub=np.inf), integrality=np.ones(len(free)), bounds=Bounds(0, 1), options={"mip_rel_gap": 0.0})
                 ok, xs = res.success, res.x
             else:
                 res = linprog(pert, A_ub=-A, b_ub=-b, bounds=(0, 1), method="highs-ds")
