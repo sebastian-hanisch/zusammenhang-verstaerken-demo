@@ -87,6 +87,19 @@ Weiter unten: die Experimente **🔬**, **🚧 Wo die Annahmen enden** und der E
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/netz-ausfallsicher-machen-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Eine **Brücke** ist eine Leitung, deren Ausfall das Netz in zwei Teile zerlegt. Wer das Netz sicher machen will, ergänzt Leitungen, bis keine Brücke mehr bleibt. Dafür streicht man in Gedanken alle Brücken, sieht die übrig gebliebenen Gruppen an und verbindet die Gruppen am Rand des Netzes paarweise, und zwar möglichst quer durch das ganze Netz.
+
+Haben die Leitungen Preise, sucht man die billigste Auswahl ohne Brücke. Ein Rechner findet sie für kleine Netze genau und sonst näherungsweise. Die billigste Auswahl ist aber sparsam: Fallen zwei Leitungen zugleich aus, kann das Netz trotzdem zerfallen.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/netz-ausfallsicher-machen-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So verstärkt und entwirft man", expanded=True):
     st.markdown(
         """
@@ -301,6 +314,23 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/netz-ausfallsicher-machen-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben ist ein Netz aus Standorten und Leitungen. Beim **Verstärken** sucht man möglichst wenige neue Leitungen, beim **Entwerfen** die billigste Auswahl aus möglichen Leitungen, jeweils so, dass keine Brücke bleibt.
+
+| Symbol | Bedeutung |
+|---|---|
+| $G = (V, E)$ | Netz mit den Standorten $V$ und den Leitungen $E$ (beim Entwerfen die möglichen Leitungen) |
+| $\delta(S)$ | die Leitungen, die genau ein Ende in der Standortmenge $S$ haben (Schnitt) |
+| $L$ | Zahl der Blätter des Brückenbaums |
+| $x_e$, $c_e$ | Wert der Leitung $e$ im linearen Programm (zwischen 0 und 1) und ihre Kosten |
+| $F$, $c(F)$ | gewählte Leitungen und ihre Kosten |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/netz-ausfallsicher-machen-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Gegeben** ein ungerichteter Graph $G = (V, E)$ mit $n = |V|$ Standorten. Eine Kante $e$ ist eine **Brücke**, wenn $G - e$ mehr Komponenten hat als $G$; $G$ ist **2-kantenzusammenhängend**, wenn es zusammenhängend und brückenfrei ist, gleichwertig $|\delta(S)| \ge 2$ für jede Menge $\emptyset \ne S \subsetneq V$.
