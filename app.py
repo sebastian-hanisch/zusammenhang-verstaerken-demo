@@ -79,8 +79,8 @@ st.markdown(
 und man verbindet seine **Blätter** paarweise) und **Entwerfen** (aus Kandidatenleitungen mit Kosten die billigste Auswahl treffen, die brückenfrei verbindet; NP-schwer). Für das Entwerfen rechnet die Demo ein **lineares Programm**
 mit **nachgeladenen Schnittbedingungen**, **rundet iterativ** (Garantie 2) und vergleicht mit der **exakten** Lösung.
 
-Auffällig: Das Verstärken ist **einfach** (⌈L/2⌉ neue Leitungen bei L Blättern, aber die Wahl der Vertreter ist heikel); beim Entwerfen hat das **lineare Programm** bei 12 Standorten in den meisten Netzen eine **ganzzahlige** Lösung (je nach Ecke in 47 bis 51 von 56); und das billigste Teilnetz ist **verwundbarer** als das Kandidatennetz, auch weil es weniger Leitungen hat:
-Auf den Modellnetzen ist es in rund 40 bis 50 % der Fälle ein einziger Kreis, in dem **jedes** Paar von Leitungen das Netz trennt (Tab Doppelausfälle).
+Auffällig: Das Verstärken ist **einfach** (⌈L/2⌉ neue Leitungen bei L Blättern; nur bei genau einer Brücke muss man den Vertreter im Blatt mit Bedacht wählen); beim Entwerfen hat das **lineare Programm** bei 12 Standorten in den meisten Netzen eine **ganzzahlige** Lösung (je nach Ecke in 47 bis 51 von 56); und das billigste Teilnetz ist **verwundbarer** als das Kandidatennetz, auch weil es weniger Leitungen hat:
+Auf den Modellnetzen ist es in 27 von 56 Netzen ein einziger Kreis, in dem **jedes** Paar von Leitungen das Netz trennt (Tab Doppelausfälle).
 
 Das ist das vierte Stück der Reihe **Schnitte und Zusammenhang**; Brücken zählt **bridges-demo**, Zusammenhang über disjunkte Wege zeigt **menger-demo**, Schnittbedingungen für **Flusskapazitäten** nachzuladen zeigt **fixkosten-netzdesign-demo**.
 Weiter unten: die Experimente **🔬**, **🚧 Wo die Annahmen enden** und der Expander **📐 Mathematische Formulierung**.
@@ -92,7 +92,7 @@ with st.expander("So verstärkt und entwirft man", expanded=True):
         """
 1. **Brückenbaum:** Man entfernt alle Brücken und erhält die **2-Kanten-Zusammenhangskomponenten**; zieht man jede zu einem Punkt zusammen und setzt die Brücken wieder ein, ist das Ergebnis ein **Baum**. Seine **Blätter** sind die Komponenten mit nur einer Brücke.
 2. **Verstärken:** Jede neue Leitung sichert höchstens zwei Blätter, also braucht man mindestens ⌈L / 2⌉ neue Leitungen. Sortiert man die Blätter in Tiefensuch-Reihenfolge und verbindet Blatt i mit Blatt i + ⌊L / 2⌋, reicht das auch aus.
-3. **Vertreter:** Die neue Leitung setzt in einem Blatt an einem Standort an; er darf **nicht der Endpunkt der Brücke** sein, sonst kann die neue Leitung zu einer vorhandenen parallel laufen.
+3. **Vertreter:** Die neue Leitung setzt in jedem Blatt an einem Standort an. Hat das Blatt mehrere Standorte, nimmt man einen, der **nicht Endpunkt der Brücke** ist, sonst kann die neue Leitung bei genau einer Brücke parallel zu dieser laufen. Ein Blatt aus einem Standort hat nur diesen.
 4. **Entwerfen:** Aus den Kandidatenleitungen mit Kosten wählt man eine billigste Menge, bei der jeder Schnitt mindestens zwei Leitungen hat. **Lineares Programm:** Jede Leitung bekommt einen Wert zwischen 0 und 1; es gibt 2^(n−1) − 1 Schnittbedingungen, die nach und nach **nachgeladen** werden (der kleinste Schnitt der Lösung per Stoer–Wagner).
 5. **Iteratives Runden:** Man setzt eine Leitung mit Wert mindestens ½ auf 1 und rechnet mit den übrigen weiter; die Kosten sind höchstens doppelt so hoch wie die des Programms.
 
@@ -309,7 +309,7 @@ with st.expander("📐 Mathematische Formulierung"):
 
 $$\left\lceil \frac{L}{2} \right\rceil$$
 
-neue Kanten nötig, denn jedes Blatt von $T$ braucht eine neue Kante an sich, und eine neue Kante berührt höchstens zwei Blätter. Ordnet man die Blätter $\ell_1, \dots, \ell_L$ in Tiefensuch-Reihenfolge und fügt die Kanten $\{\ell_i, \ell_{i + \lfloor L/2 \rfloor}\}$ für $i = 1, \dots, \lceil L/2 \rceil$ ein, ist das Ergebnis 2-kantenzusammenhängend (Eswaran, Tarjan 1976); jede neue Kante setzt an einem Standort des Blatts an, der nicht Endpunkt der Brücke ist.
+neue Kanten nötig, denn jedes Blatt von $T$ braucht eine neue Kante an sich, und eine neue Kante berührt höchstens zwei Blätter. Ordnet man die Blätter $\ell_1, \dots, \ell_L$ in Tiefensuch-Reihenfolge und fügt die Kanten $\{\ell_i, \ell_{i + \lfloor L/2 \rfloor}\}$ für $i = 1, \dots, \lceil L/2 \rceil$ ein, ist das Ergebnis 2-kantenzusammenhängend (Eswaran, Tarjan 1976); in einem Blatt aus mehreren Standorten setzt die neue Kante an einem Standort an, der nicht Endpunkt der Brücke ist (ein Blatt aus einem Standort hat nur diesen).
 
 **Entwerfen.** Gegeben Kandidatenkanten $E$ mit Kosten $c_e \ge 0$. Gesucht ist $F \subseteq E$ mit $|F \cap \delta(S)| \ge 2$ für alle $S$ und kleinstem $c(F)$ (2-ECSS, NP-schwer). Lineares Programm:
 
@@ -323,8 +323,9 @@ $$c(F) \;\le\; 2 \cdot \mathrm{LP}.$$
 
 **Doppelausfälle.** Zwei Kanten $e, f$, die keine Brücken sind, heißen **kritisch**, wenn $f$ in $G - e$ eine Brücke ist; ihr gemeinsamer Ausfall trennt $G$. In einem Kreis über alle Standorte ist jedes Paar kritisch.
 
-**Literatur.** K. P. Eswaran, R. E. Tarjan: *Augmentation problems*, SIAM Journal on Computing 5 (4), 1976, S. 653–665. K. Jain: *A factor 2 approximation algorithm for the generalized Steiner network problem*, Combinatorica 21 (1), 2001, S. 39–60.
-M. Stoer, F. Wagner: *A simple min-cut algorithm*, Journal of the ACM 44 (4), 1997, S. 585–591. Die Demo löst die Programme mit `scipy.optimize.linprog` und `milp` (HiGHS); das lineare Programm rechnet mit leicht gestörten Kosten, damit die Ecke eindeutig ist.
+**Literatur.** A. Frank und T. Jordán: *Graph connectivity augmentation*, Kapitel 14 im Handbook of Graph Theory, Combinatorial Optimization, and Algorithms: Satz 14.1 (kleinste Zahl neuer Leitungen für 2-Kanten-Zusammenhang, dort nach Eswaran und Tarjan 1976), Konstruktion über eine Tiefensuche; die Variante mit Kosten ist NP-schwer (Abschnitt 14.1).
+D. P. Williamson und D. B. Shmoys: *The Design of Approximation Algorithms*, 2011, Abschnitt 11.3: iteratives Runden nach K. Jain (dort zitiert). Das Buch setzt je Schritt alle Leitungen mit Wert mindestens ½ auf 1, die Demo nur die mit dem größten Wert.
+Den kleinsten Schnitt berechnet die Demo nach Stoer und Wagner (Gegenprobe mit `networkx.stoer_wagner`). Die Demo löst die Programme mit `scipy.optimize.linprog` und `milp` (HiGHS); das lineare Programm rechnet mit leicht gestörten Kosten, damit die Ecke eindeutig ist.
         """
     )
 

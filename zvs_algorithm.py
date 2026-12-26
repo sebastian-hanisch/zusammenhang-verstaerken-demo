@@ -3,11 +3,11 @@ kritische Kantenpaare.
 
 **Verstärken:** Eine **Brücke** ist eine Leitung, deren Ausfall das Netz trennt. Zieht man die 2-Kanten-Zusammenhangskomponenten zu Punkten zusammen, entsteht der **Brückenbaum**; seine **Blätter** sind die Komponenten
 mit nur einer Brücke. Jede neue Leitung kann höchstens zwei Blätter versorgen, also braucht man mindestens ⌈L / 2⌉ neue Leitungen bei L Blättern; die Blätter in Tiefensuch-Reihenfolge zu paaren (Blatt i mit Blatt
-i + ⌊L / 2⌋) erreicht das (Eswaran, Tarjan 1976). Als Vertreter eines Blatts nimmt die Demo einen Standort, der nicht Endpunkt der Brücke ist, damit keine neue Leitung zu einer vorhandenen parallel läuft.
+i + ⌊L / 2⌋) erreicht das (Eswaran, Tarjan 1976). Als Vertreter eines Blatts mit mehreren Standorten nimmt die Demo einen, der nicht Endpunkt der Brücke ist, damit bei genau einer Brücke keine neue Leitung parallel zu ihr läuft.
 
 **Entwerfen:** Aus Kandidatenleitungen mit Kosten wählt man eine billigste Menge, die alle Standorte 2-Kanten-zusammenhängend verbindet (NP-schwer). Lineares Programm: x_e in [0, 1], je Schnitt S gilt x(δ(S)) ≥ 2.
 Es gibt 2^(n−1) − 1 Schnittbedingungen; sie werden **nachgeladen**: Man löst mit den bisher bekannten, sucht den kleinsten Schnitt der Lösung (Stoer–Wagner mit den Werten x_e als Gewichten) und nimmt ihn dazu, wenn er
-unter 2 liegt. **Iteratives Runden** (Jain 1998): Man löst das Programm, setzt eine Leitung mit x_e ≥ 1/2 auf 1 (sie gehört zum Netz) und wiederholt mit den verbleibenden Leitungen und den um die gewählten
+unter 2 liegt. **Iteratives Runden** (Jain 2001): Man löst das Programm, setzt eine Leitung mit x_e ≥ 1/2 auf 1 (sie gehört zum Netz) und wiederholt mit den verbleibenden Leitungen und den um die gewählten
 verminderten Anforderungen; die Kosten sind höchstens doppelt so hoch wie die des Programms."""
 
 import math

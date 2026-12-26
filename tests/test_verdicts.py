@@ -19,7 +19,7 @@ def test_verdict_augment_rows_counts_and_warns():
             {"label": "B", "n": 16, "nets": 4, "with_bridges": 1, "sum_bridges": 3, "sum_leaves": 2, "sum_new": 1, "ok": 1, "naive_nets": 0}]
     kind, text = ev.verdict_augment_rows(rows)
     assert kind == "info"
-    assert text == ("Von 8 Netzen (2 Netztypen, 16 Standorte, mittlerer Grad 2,5) haben 4 Brücken (12 insgesamt, im Mittel 3 je Netz mit Brücken); die Blätter der Brückenbäume (10) brauchen 5 neue Leitungen, "
+    assert text == ("Von 8 Netzen (2 Netztypen, 16 Standorte, Zufalls- und Verbundnetz mit mittlerem Grad 2,5) haben 4 Brücken (12 insgesamt, im Mittel 3 je Netz mit Brücken); die Blätter der Brückenbäume (10) brauchen 5 neue Leitungen, "
                     "in allen 4 Netzen genau ⌈L / 2⌉ und brückenfrei danach. Mit dem kleinsten Standort als Vertreter wäre in 1 von 4 Netzen eine neue Leitung parallel zu einer vorhandenen.")
     rows[0]["naive_nets"] = 0
     assert ev.verdict_augment_rows(rows)[1].endswith("Auch mit dem kleinsten Standort als Vertreter entstand nirgends eine parallele Leitung.")

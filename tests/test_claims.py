@@ -7,6 +7,7 @@ import pytest
 
 import zvs_constants as C
 import zvs_evaluation as ev
+import zvs_experiments as ex
 
 from conftest import cached
 
@@ -53,6 +54,17 @@ def test_iterative_rounding_is_close_to_the_optimum_and_far_from_the_guarantee()
     assert [round(r["max_round"], 3) for r in rows] == [1.0, 1.017, 1.0, 1.095, 1.02, 1.0, 1.0] and round(max(r["max_round"] for r in rows), 2) == 1.1
     assert all(r["half_held"] == r["nets"] for r in rows)                                   # in jedem Schritt gab es eine Leitung mit Wert mindestens ½
     assert all(r["sum_round"] <= 2 * r["sum_lp"] + 1e-6 for r in rows)
+
+
+def test_the_reversed_perturbation_gives_another_vertex(monkeypatch):
+    """README, Grenzen: mit umgekehrter Störrichtung der Kosten 53 von 56 beim Runden und 51 von 56 ganzzahlige Lösungen."""
+    monkeypatch.setattr(C, "PERTURB", -C.PERTURB)
+    ex._design.cache_clear()
+    try:
+        rows = ex.design_rows()
+    finally:
+        ex._design.cache_clear()
+    assert sum(r["round_exact"] for r in rows) == 53 and sum(r["lp_integral"] for r in rows) == 51 and sum(r["nets"] for r in rows) == 56
 
 
 def test_only_a_few_cuts_have_to_be_loaded():

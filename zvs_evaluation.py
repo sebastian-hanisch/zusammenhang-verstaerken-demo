@@ -263,7 +263,7 @@ def verdict_augment_rows(rows):
     naive = sum(r["naive_nets"] for r in rows)
     if ok != with_b:
         return "warning", f"Bei {_of(with_b - ok, with_b)} Netzen mit Brücken ist die Verstärkung nicht brückenfrei oder nicht ⌈L / 2⌉."
-    text = (f"Von {_i(nets)} Netzen ({len(rows)} Netztypen, {_i(rows[0]['n'])} Standorte, mittlerer Grad {_dec(C.EX_AUG_DEG)}) haben {_i(with_b)} Brücken ({_i(sum_b)} insgesamt, im Mittel {_dec(sum_b / with_b)} je Netz mit Brücken); "
+    text = (f"Von {_i(nets)} Netzen ({len(rows)} Netztypen, {_i(rows[0]['n'])} Standorte, Zufalls- und Verbundnetz mit mittlerem Grad {_dec(C.EX_AUG_DEG)}) haben {_i(with_b)} Brücken ({_i(sum_b)} insgesamt, im Mittel {_dec(sum_b / with_b)} je Netz mit Brücken); "
             f"die Blätter der Brückenbäume ({_i(sum_l)}) brauchen {_i(sum_new)} neue Leitungen, in allen {_i(with_b)} Netzen genau ⌈L / 2⌉ und brückenfrei danach.")
     text += f" Mit dem kleinsten Standort als Vertreter wäre in {_of(naive, with_b)} Netzen eine neue Leitung parallel zu einer vorhandenen." if naive else " Auch mit dem kleinsten Standort als Vertreter entstand nirgends eine parallele Leitung."
     return "info", text

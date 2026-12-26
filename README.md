@@ -8,7 +8,7 @@ Nachbarn: Brücken zählt `bridges-demo`, den Zusammenhang über disjunkte Wege 
 
 ## Warum dieses Problem
 
-Ein Netz, in dem eine einzige Leitung ausfallen darf, ohne dass es zerfällt, braucht Redundanz, und die kostet. Die Demo zeigt, **wie einfach das Verstärken ist** (⌈L / 2⌉ neue Leitungen bei L Blättern, in allen gemessenen Netzen erreicht), **wo die Konstruktion heikel ist** (die Wahl des Vertreters im Blatt), **dass das billigste 2-Kanten-zusammenhängende Teilnetz auf diesen Modellnetzen (12 Standorte, zufällige Kosten 1 bis 9) im Mittel das Eineinhalbfache eines Spannbaums kostet** (je Netztyp 1,4 bis 1,8), **dass das lineare Programm dabei bei 12 Standorten in 47 bis 51 von 56 Netzen (je nach Ecke) eine ganzzahlige Lösung hat und das Runden das Optimum in 50 bis 53 von 56 trifft**, und **dass der billigste Entwurf verwundbar ist**: Auf diesen Modellnetzen ist er in 27 von 56 Netzen ein einziger Kreis, in dem jedes Paar von Leitungen das Netz trennt.
+Ein Netz, in dem eine einzige Leitung ausfallen darf, ohne dass es zerfällt, braucht Redundanz, und die kostet. Die Demo zeigt, **wie einfach das Verstärken ist** (⌈L / 2⌉ neue Leitungen bei L Blättern, in allen gemessenen Netzen erreicht), **wann die Konstruktion heikel ist** (bei genau einer Brücke die Wahl des Vertreters im Blatt), **dass das billigste 2-Kanten-zusammenhängende Teilnetz auf diesen Modellnetzen (12 Standorte, zufällige Kosten 1 bis 9) im Mittel das Eineinhalbfache eines Spannbaums kostet** (je Netztyp 1,4 bis 1,8), **dass das lineare Programm dabei bei 12 Standorten in 47 bis 51 von 56 Netzen (je nach Ecke) eine ganzzahlige Lösung hat und das Runden das Optimum in 50 bis 53 von 56 trifft**, und **dass der billigste Entwurf verwundbar ist**: Auf diesen Modellnetzen ist er in 27 von 56 Netzen ein einziger Kreis, in dem jedes Paar von Leitungen das Netz trennt.
 
 ## Befunde und Korrekturen gegenüber dem Plan
 
@@ -35,11 +35,11 @@ Ein einfaches, **zusammenhängendes** Netz mit n Standorten (Zufallsnetz: Zufall
 
 ## Befunde (gemessen, keine Behauptungen)
 
-Alle Zahlen stehen in `tests/test_claims.py`; Zähler über feste Netze (Verstärken: je Netztyp zwölf Netze mit 16 Standorten und mittlerem Grad 2,5; Entwurf: je Netztyp acht Netze mit 12 Standorten), nie ein einzelner Zufalls-Seed. Netztypen beim Entwurf: Zufallsnetz mit mittlerem Grad 3 und 6, Gitter, Ring mit Abkürzungen, skalenfreies Netz, Verbundnetz (mittlerer Grad 5, eine Leitung zwischen je zwei Regionen), Kartennetz.
+Alle Zahlen stehen in `tests/test_claims.py`; Zähler über feste Netze (Verstärken: je Netztyp zwölf Netze mit 16 Standorten, Zufalls- und Verbundnetz mit mittlerem Grad 2,5; Entwurf: je Netztyp acht Netze mit 12 Standorten), nie ein einzelner Zufalls-Seed. Netztypen beim Entwurf: Zufallsnetz mit mittlerem Grad 3 und 6, Gitter, Ring mit Abkürzungen, skalenfreies Netz, Verbundnetz (mittlerer Grad 5, eine Leitung zwischen je zwei Regionen), Kartennetz.
 
 | Frage | Befund |
 |---|---|
-| Wie oft haben die Netze Brücken, und was kostet das Verstärken? | Von **72** Netzen (sechs Netztypen, 16 Standorte, mittlerer Grad 2,5) haben **26** Brücken: Zufallsnetz **12 von 12**, Verbundnetz **10**, Kartennetz **4**, Gitter, Ring und skalenfreies Netz **0**. Es sind **79** Brücken (im Mittel 3,0 je Netz mit Brücken); die Brückenbäume haben **76** Blätter und brauchen **41** neue Leitungen: in allen 26 Netzen genau ⌈L / 2⌉ und brückenfrei danach. |
+| Wie oft haben die Netze Brücken, und was kostet das Verstärken? | Von **72** Netzen (sechs Netztypen, 16 Standorte; Zufalls- und Verbundnetz mit mittlerem Grad 2,5) haben **26** Brücken: Zufallsnetz **12 von 12**, Verbundnetz **10**, Kartennetz **4**, Gitter, Ring und skalenfreies Netz **0**. Es sind **79** Brücken (im Mittel 3,0 je Netz mit Brücken); die Brückenbäume haben **76** Blätter und brauchen **41** neue Leitungen: in allen 26 Netzen genau ⌈L / 2⌉ und brückenfrei danach. |
 | Ist die Vertreterwahl wichtig? | Mit dem kleinsten Standort des Blatts als Vertreter wäre in **1 von 26** Netzen mit Brücken eine neue Leitung parallel zu einer vorhandenen (hier einer Brücke); mit einem Standort, der nicht Endpunkt der Brücke ist, in **keinem**. |
 | Was kostet Redundanz gegenüber einem Spannbaum? | Das Optimum (billigstes 2-Kanten-zusammenhängendes Teilnetz) kostet auf **56** Netzen im Mittel das **1,53-Fache** des billigsten Spannbaums (Quotient der Summen, 3.105 gegen 2.031; zufällige Kosten 1 bis 9): je Netztyp **1,36** (Gitter) bis **1,82** (skalenfrei). |
 | Wie ganzzahlig ist das lineare Programm? | Die Lücke Optimum / Programm ist höchstens **1,05** (Ring mit Abkürzungen; Summe der Kosten 3.105 gegen 3.101,5); die Lösung des Programms ist in **47 von 56** Netzen ganzzahlig. |
@@ -55,14 +55,14 @@ Alle Zahlen stehen in `tests/test_claims.py`; Zähler über feste Netze (Verstä
 - **Nur Leitungsausfälle, nur Zusammenhang 2.** Der Ausfall von Standorten (Knotenzusammenhang) und höhere Ziele oder Anforderungen je Paar (Steinernetz-Entwurf) sind nicht gebaut.
 - **Zufällige Kosten.** Die Kosten sind ganze Zahlen von 1 bis 9 aus dem Zufalls-Seed; echte Trassenkosten hängen von Länge und Gelände ab. Die Befunde zum Verhältnis zum Spannbaum und zum Runden gelten für diese Kosten und Netze.
 - **Kleine Netze beim Messen.** Die Zählungen zum Entwurf laufen auf Netzen mit 12 Standorten (die exakte Lösung bis 14, das Programm und das Runden bis 40); ob das Runden auf großen Netzen genauso nahe am Optimum liegt, ist nicht gemessen.
-- **Das Runden hängt an der Ecke des Programms.** Die Zahlen dazu (50 von 56 beim Runden, 47 von 56 ganzzahlige Lösungen des Programms) gelten für die Ecke, die HiGHS mit den gestörten Kosten findet; eine andere Ecke bei gleichen Kosten kann zu anderen Wahlen führen (die Garantie bleibt). Mit umgekehrter Störrichtung der Kosten ergaben sich 53 von 56 beim Runden und 51 von 56 ganzzahlige Lösungen (Beobachtung der unabhängigen Prüfung, nicht im Test).
+- **Das Runden hängt an der Ecke des Programms.** Die Zahlen dazu (50 von 56 beim Runden, 47 von 56 ganzzahlige Lösungen des Programms) gelten für die Ecke, die HiGHS mit den gestörten Kosten findet; eine andere Ecke bei gleichen Kosten kann zu anderen Wahlen führen (die Garantie bleibt). Mit umgekehrter Störrichtung der Kosten ergaben sich 53 von 56 beim Runden und 51 von 56 ganzzahlige Lösungen (`test_claims.py::test_the_reversed_perturbation_gives_another_vertex`).
 - **Kein Verstärken mit Kosten.** Das Verstärken zählt neue Leitungen; mit Kosten je Kandidat wäre es der NP-schwere Entwurf mit vorhandenem Netz.
 - **Doppelausfälle gleich wahrscheinlich.** Ein kritisches Paar zählt wie jedes andere; Wahrscheinlichkeiten und Abhängigkeiten der Ausfälle sind nicht modelliert.
 - **Größe:** bis 40 Standorte.
 
 ## Tests
 
-Das Verzeichnis `tests/` enthält zurzeit 128 Tests (Laufzeit etwa 25 Sekunden auf dem Entwicklungsrechner):
+Das Verzeichnis `tests/` enthält zurzeit 129 Tests (Laufzeit etwa 25 Sekunden auf dem Entwicklungsrechner):
 
 - **Kern** (`test_algorithm.py`): jede Einheit an von Hand gerechneten Mini-Netzen (Lehrbeispiel, Pfad, Stern, Fahne, Kreis; zwei Dreiecke mit Verbindungen, Quadrat mit Diagonale): Brücken, Brückenbaum, Tiefensuch-Reihenfolge der Blätter, Paarung, Vertreter, Spannbaum, gewichteter Schnitt, Programm mit einem nachgeladenen Schnitt, feste Leitungen, Runden Schritt für Schritt, kritische Paare.
 - **Szenarien** (`test_scenario.py`): einfach, zusammenhängend, deterministisch für jeden Netztyp; Lehrbeispiel; Kosten.
@@ -70,6 +70,11 @@ Das Verzeichnis `tests/` enthält zurzeit 128 Tests (Laufzeit etwa 25 Sekunden a
 - **Randfälle** (`test_edge_cases.py`): zwei und drei Standorte, Pfad und Stern, alle Kandidaten nötig, Gleichstände, jede Art von Prüffehler an verfälschten Analysen, Grenzen.
 - **Zweige, Verdikte, Befunde** (`test_branches.py`, `test_verdicts.py`, `test_claims.py`): jedes Preset löst seine Beschreibung ein und jede Abbildung rendert; jedes Verdikt an handgesetzten Zeilen; jede Zahl dieses README.
 - **Oberfläche:** AppTest-Rauchtest (jeder Button, jeder Regler am Minimum und Maximum), Layout (Schnellstart oben, aktives Preset hervorgehoben), Footer, Laufzeit-Importe.
+
+## Quellen
+
+- A. Frank, T. Jordán: *Graph connectivity augmentation*, Kapitel 14 im Handbook of Graph Theory, Combinatorial Optimization, and Algorithms (gelesen: 14.1 und 14.2): Satz 14.1 zur kleinsten Zahl neuer Leitungen (dort nach Eswaran und Tarjan 1976), Konstruktion über eine Tiefensuche, NP-Schwere der Variante mit Kosten.
+- D. P. Williamson, D. B. Shmoys: *The Design of Approximation Algorithms*, Cambridge University Press 2011, freie Netzfassung (gelesen: Abschnitt 11.3): iteratives Runden nach Jain, Satz 11.21 und Algorithmus 11.4. Das Buch rundet je Schritt alle Leitungen mit Wert mindestens ½ auf, die Demo nur die größte.
 
 ## Dateistruktur
 
